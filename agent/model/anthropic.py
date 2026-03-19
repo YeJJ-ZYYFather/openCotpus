@@ -14,11 +14,15 @@ from agent.observability.span import SpanKind
 class AnthropicLLM(BaseLLM):
     """Anthropic Claude adapter."""
 
-    def __init__(self, model_id: str | None = None, api_key: str | None = None) -> None:
+    def __init__(self, model_id: str | None = None, api_key: str | None = None, base_url: str | None = None) -> None:
         super().__init__(model_id or settings.default_model_id)
-        self._client = anthropic.AsyncAnthropic(
-            api_key=api_key or settings.anthropic_api_key or None
-        )
+        kwargs: dict[str, Any] = {
+            "api_key": api_key or settings.anthropic_api_key or None,
+        }
+        url = base_url or settings.anthropic_base_url
+        if url:
+            kwargs["base_url"] = url
+        self._client = anthropic.AsyncAnthropic(**kwargs)
 
     async def chat(
         self,

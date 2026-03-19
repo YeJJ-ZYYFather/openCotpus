@@ -21,7 +21,9 @@ class Settings(BaseSettings):
 
     # API Keys
     anthropic_api_key: str = ""
+    anthropic_base_url: str = ""
     openai_api_key: str = ""
+    openai_base_url: str = ""
 
     # Memory
     memory_backend: Literal["in_memory", "sqlite"] = "sqlite"
